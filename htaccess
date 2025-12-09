@@ -1,0 +1,18 @@
+# منع استعراض المجلدات
+Options -Indexes
+
+# إعادة كتابة الـ URL (اختياري لكنه جيد للمستقبل)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # توجيه جميع الطلبات التي ليست ملفًا أو مجلدًا موجودًا إلى index.php (مفيد لاحقًا)
+    # RewriteCond %{REQUEST_FILENAME} !-f
+    # RewriteCond %{REQUEST_FILENAME} !-d
+    # RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>
+
+# حماية ملفات حساسة
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|inc|sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
